@@ -1,0 +1,11 @@
+node_modules
+.next
+.cache
+*.tsbuildinfo
+.env*
+next-env.d.ts
+
+public/sw.js
+public/listen-worker.js
+public/astra-*.png
+*.pem

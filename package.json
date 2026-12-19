@@ -1,0 +1,44 @@
+{
+  "name": "astratracker",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "prebuild": "node scripts/assets.mjs",
+    "predev": "node scripts/assets.mjs",
+    "postbuild": "node scripts/offline.mjs",
+    "mobile": "node scripts/mobile.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@modplayjs/core": "^0.2.3",
+    "@modplayjs/dsp-softmixer": "^0.3.1",
+    "@modplayjs/fmt-it": "^0.2.2",
+    "@modplayjs/fmt-mod": "^0.2.2",
+    "@modplayjs/fmt-s3m": "^0.2.2",
+    "@modplayjs/fmt-xm": "^0.2.2",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "type": "module",
+  "private": true
+}
