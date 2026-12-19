@@ -1,43 +1,107 @@
 # AstraTracker
 
-Next.js と Web Audio で動くローカル用トラッカー。Node.js 24 と npm で確認済みです。
+[![AstraTracker — watch the web and mobile trailers](media/AstraTracker.webp)](#trailers)
 
-## 起動
+**Edit tracker music in your browser. Take the same songs with you on your phone.**
 
-1. npm ci
-2. npm run dev
-3. [AstraTracker を開く](http://127.0.0.1:3000)
+AstraTracker is a Next.js and Web Audio tracker with two views. **Studio** puts the pattern editor, instrument list and sample waveform on one screen. **Listen** opens by default on phones and puts playback controls above the Hornet Archive chart.
 
-本番モードは npm run build のあと npm start で起動します。npm test で音声と XM のテストを実行できます。
+## Trailers
 
-## 音楽と編集
+**Web Studio** · 28 seconds · [Download MP4](media/AstraTracker-web.mp4?raw=true)
 
-- 起動曲は [Elwood / Sweet Dreams](https://www.hornet.org/music/songs/1996/e/elw-swee.zip)。Space で再生と一時停止。初回の楽曲取得にはネット接続が必要です。取得した ZIP は .cache に保存します。
-- Hornet Archive の「すべて見る」で曲名・作者・年・形式から検索。収録対象は [Hornet の songs](https://www.hornet.org/music/songs/) の公開索引から取得できた MOD / XM / S3M / IT の 6,603 件。ZIP 内の最初の対応曲を開きます。索引と実データが一致しない場合や未対応の圧縮形式もあります。node catalog.mjs で索引を再取得できます。原曲の権利は各権利者に帰属します。
-- 矢印キーで移動、Enter またはダブルクリックでセル編集。「編集」をオンにして Z から M、Q から U の鍵盤で入力、1 でキーオフ、Delete で消去。Ctrl+Z / Y はセルの変更を取り消し・やり直し。曲の構造や音色を変更する前には保存してください。
-- CH ヘッダーをクリックするとミュート。横スクロールでほかのチャンネルへ移動。パターン番号、行、楽器番号、音量列、エフェクト引数は16進数です。XM の音量列は 10 から 50 が音量 0 から 64 です。
-- XM 1.04 は XM 保存に対応。設定ボタンで曲名・曲順・チャンネル数・行数を変更。「サンプル」では WAV を読み込み、選択楽器を単一サンプルに置換します。単一サンプル楽器は音量、パン、移調、ループ、逆再生、ノーマライズに対応。WAV 取り込みは最大60秒、モノラル 8363 Hz へ変換します。
-- その他の対応形式は原曲とセルの変更をまとめた .astra 形式で保存し、「開く」で再編集できます。WAV 書き出しは約10分まで。FastTracker II の全機能の再現には至っていません。エンベロープや複数サンプルの鍵盤割り当ての編集、MIDI 入力、原機との完全なエフェクト互換などは未対応です。
+https://github.com/user-attachments/assets/57d852c1-6839-4dbb-980d-6ce48d94169d
 
-## Codex 自動作曲
+<details>
+<summary><strong>Mobile player</strong> · 28 seconds · Portrait</summary>
 
-同じユーザーで Codex CLI をインストールし、codex login で認証します。Windows は npm グローバルインストールを想定し、別の場所では CODEX_JS 環境変数で codex.js を指定できます。ほかの OS では PATH 上の codex を使います。
+https://github.com/user-attachments/assets/e06fb9e6-f9d1-4fe7-8f92-64d9c98109c9
 
-「自動作曲」でスタイル、短調のキー、BPM を選択します。サーバーは [codex exec](https://developers.openai.com/codex/noninteractive/) を一時ディレクトリで読み取り専用、構造化出力、セッション保存なしで実行します。作曲条件のみを送ります。ログイン中のアカウントの利用枠を消費します。作曲 API は HTTP の localhost / 127.0.0.1 同一オリジン専用です。外部公開を想定していません。
+[Download the mobile trailer](media/AstraTracker-mobile.mp4?raw=true)
 
-Codex が8小節のコードルート、リード、ベースとドラムのパターンを作ります。ブラウザが FM 合成した8音色を16ビット PCM WAV に変換し、WAV の PCM をデルタ符号化して XM に格納します。生成例は examples/Neon-Run.xm と examples/Neon-Run.wav です。
+</details>
 
+<details>
+<summary><strong>Web + mobile</strong> · 21 seconds · Vertical social cut</summary>
 
-## Hornet Archive のランキング
+https://github.com/user-attachments/assets/d77dfb0e-243d-45ca-ade6-06862b3d0d00
 
-「Top 100」は [The Mod Archive の Most Downloaded Modules](https://modarchive.org/index.php?request=view_chart&query=tophits) の2026年12月時点の累計ダウンロード数を使います。上位1,000件のうち Hornet の曲と照合し、このアプリで読み込めた114曲の上位100曲です。集計値とリンク先 ID は lib/downloads.json に保存しており、自動更新は行いません。
+[Download the social cut](media/AstraTracker-social.mp4?raw=true)
 
-「All tracks」では全曲を検索できます。Popularity はダウンロード数のある曲を先に並べ、数値がない曲は Hornet の評価順に表示します。年は Hornet の収録フォルダに対応します。作者名をクリックすると曲ごとの表記の違いを一部吸収し、共作を含めて収録曲を表示します。
+</details>
 
-## スマートフォンと PWA
+Soundtrack for all three trailers — [“Sweet Dreams” by Elwood](https://modarchive.org/index.php?query=62274&request=view_by_moduleid), rendered from the [Hornet Archive XM](https://www.hornet.org/music/songs/1996/e/elw-swee.zip). The original music belongs to its rights holder.
 
-- npm run build でマニフェスト、アイコン、音声変換用 Worker、オフライン起動用の Service Worker を作成します。オフライン起動は本番ビルドで有効です。npm start はこの PC の 127.0.0.1 専用です。
-- 同一 LAN の端末から試聴する場合は別途 npm run mobile を実行します。接続先がターミナルに表示され、.cache/mobile-qr.png に QR コードができます。既定はプライベート IPv4 のポート 3100 です。MOBILE_HOST と MOBILE_PORT で変更できます。LAN サーバーは閲覧用の GET / HEAD のみを受け付け、Codex の作曲 API は公開しません。信頼する LAN でのみ起動してください。
-- HTTP の LAN アドレスではオンライン再生のみです。インストールとオフライン起動にはスマホが信頼する HTTPS が必要です。MOBILE_CERT と MOBILE_KEY に、アクセス先に対応する証明書チェーンと秘密鍵の PEM ファイルパスを設定して npm run mobile を起動できます。証明書がホスト名用ならその名前でアクセスしてください。秘密鍵は public の外に置いてください。
-- HTTPS で初回起動後、iPhone は Safari の共有メニュー、Android は Chrome のメニューからホーム画面へ追加できます。Offline に直近の Hornet の曲を最大30曲保存します。起動曲を優先して保持します。保存領域やブラウザーの設定によりキャッシュが消えることがあります。
-- Listen で再生、Studio で編集します。標準の音声プレーヤーへ渡すために、端末内で曲を一時的に WAV に変換します。約6分15秒を超える曲や XM 以外の編集済みモジュールなどはリアルタイム再生を使います。ロック画面での操作やバックグラウンド再生の可否は端末や OS によります。
+## Quick start
+
+Use Node.js 24 and npm. From the project directory, run the following commands.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [AstraTracker on your computer](http://127.0.0.1:3000). Press **Space** to play “Sweet Dreams” or use **Open** to load a local XM, MOD, S3M, IT or AstraTracker project. The first download of an archive track needs an internet connection. The server caches ZIP files in `.cache`.
+
+For a production build, run `npm run build` and then `npm start`. Run `npm test` to check the audio renderer, XM serialization and catalog.
+
+## Edit a song in Studio
+
+1. Click an instrument to select and preview it. Click a channel header to mute or unmute it. Scroll horizontally to reach more channels.
+2. Select a pattern in the order list. Double-click a cell to edit its note, instrument, volume and effect. Turn on **Edit** to enter notes from your keyboard.
+3. Use **Song Settings** to edit the title, playback order, channel count or pattern length. Save a copy before making structural or sample changes. Undo and redo cover cell edits.
+4. Choose **Save** for an editable file or **Export** for a stereo WAV.
+
+| Shortcut | Action |
+| --- | --- |
+| Space | Play or pause |
+| Escape | Close a dialog or stop playback |
+| Arrow keys | Move between cells |
+| Enter | Edit the selected cell |
+| Z S X D C V G B H N J M | Preview or enter notes |
+| Q 2 W 3 E R 5 T 6 Y 7 U | Play one octave higher |
+| 1 | Insert a key-off event |
+| Delete or Backspace | Clear the cell |
+| Ctrl + Z / Ctrl + Y | Undo or redo a cell edit |
+| Ctrl + S | Save |
+
+Pattern numbers, rows, instrument numbers, volume commands and effect parameters use hexadecimal notation. XM volume values from `10` to `50` correspond to levels 0 through 64.
+
+### Samples and file formats
+
+- **XM 1.04** saves directly to XM. In **Samples**, loading a WAV replaces the selected instrument with a single sample. Imports are limited to 60 seconds and converted to mono at 8,363 Hz. Set volume, pan, transposition and loop points, or reverse and normalize the waveform.
+- **Other supported modules** save as `.astra` projects containing the original module and cell edits. Reopen them with **Open**.
+- **WAV export** renders 44.1 kHz, 16-bit stereo audio for songs up to about ten minutes long.
+
+AstraTracker does not yet support envelope editing, multisample key mapping or MIDI input. Some effects may sound different from FastTracker II.
+
+## Explore the Hornet Archive
+
+Select **Top 100** in Studio or **Browse** in Listen. Search **All tracks** by title or artist, filter by archive year and format, or click an artist name to find their catalog, including collaborations. Elwood and Lizardking have dedicated shortcuts.
+
+The local index contains 6,603 entries from the [Hornet songs archive](https://www.hornet.org/music/songs/). The player opens the first supported module in each ZIP. Some archives may be missing, mislabeled or compressed in an unsupported format. Run `node catalog.mjs` to rebuild the index.
+
+The chart uses a December 2026 snapshot of [The Mod Archive’s most downloaded modules](https://modarchive.org/index.php?request=view_chart&query=tophits). Of the first 1,000 entries, 114 were matched to playable Hornet files. The 100 with the most downloads make up this chart. **Popularity** lists tracks with known download counts first and sorts the rest by Hornet rating. The counts and source IDs in [downloads.json](lib/downloads.json) do not update automatically.
+
+## Listen on a phone
+
+Run `npm run build` and then `npm run mobile` on your computer. Connect your phone to the same trusted network and open the printed URL or scan `.cache/mobile-qr.png`. The mobile server defaults to a private IPv4 address on port 3100. Set `MOBILE_HOST` and `MOBILE_PORT` to override them. This server accepts GET and HEAD requests and keeps the Codex composition endpoint off the LAN.
+
+**Listen** offers playback, next and previous tracks, shuffle and repeat. Switch to **Studio** to edit. For supported songs, a worker renders a temporary WAV on the device for native playback. Longer songs over about 6 minutes 15 seconds and edited non-XM modules use live playback. Lock-screen controls and background playback depend on the browser and operating system.
+
+### Install and listen offline
+
+The LAN HTTP address supports streaming. To install the app and use offline playback on a phone, serve the production build over HTTPS with a certificate trusted by the device. Set `MOBILE_CERT` and `MOBILE_KEY` to the certificate chain and private key PEM paths before starting the mobile server. Use the hostname covered by the certificate and keep private keys outside `public`.
+
+Open the app online once. On iPhone or iPad, use **Share → Add to Home Screen** in Safari. On Android, choose **Install app** or **Add to Home screen** in Chrome. **Offline** keeps up to 30 opened Hornet tracks on the device, prioritizing the startup song. The browser may clear cached data under storage pressure.
+
+## Compose with Codex
+
+Install the Codex CLI under the account running the local server and sign in with `codex login`. On Windows, AstraTracker expects a global npm installation. Set `CODEX_JS` to the full path of `codex.js` for another location. On other platforms, make sure `codex` is on your PATH.
+
+Open **AI Compose** on the local PC, choose a style, minor key and tempo, then click **Compose**. Codex writes eight bars of chord roots, lead, bass and drum patterns. The browser synthesizes eight FM instruments, renders each to 16-bit PCM WAV and delta-encodes the samples into an editable XM module.
+
+Try the generated example **Neon Run** as an [XM module](examples/Neon-Run.xm) or [stereo WAV](examples/Neon-Run.wav).
+
+The server runs [codex exec](https://developers.openai.com/codex/noninteractive/) in a temporary directory with a read-only sandbox, structured output and ephemeral sessions. It sends composition instructions and settings, leaving your open module on the device. Generation uses the signed-in account’s quota. The endpoint accepts same-origin HTTP requests on localhost or 127.0.0.1 only.
+
