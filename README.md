@@ -1,6 +1,6 @@
 # AstraTracker
 
-**[▶ Launch live demo](https://astrotracker.yasue.org/)** · [Watch the trailers](#trailers) · [Run locally](#quick-start)
+**[▶ Launch live demo](https://astratracker.yasue.org/)** · [Watch the trailers](#trailers) · [Run locally](#quick-start)
 
 [![AstraTracker — watch the web and mobile trailers](media/AstraTracker.webp)](#trailers)
 
@@ -8,7 +8,7 @@
 
 AstraTracker is a Next.js and Web Audio tracker with two views. **Studio** puts the pattern editor, instrument list and sample waveform on one screen. **Listen** opens by default on phones and puts playback controls above the Hornet Archive chart.
 
-Try the [live demo](https://astrotracker.yasue.org/) without installing anything. Press **Space** on desktop or tap **Play** on your phone to hear “Sweet Dreams” by Elwood. [AI Compose](#compose-with-codex) requires a local installation.
+Try the [live demo](https://astratracker.yasue.org/) without installing anything. Press **Space** on desktop or tap **Play** on your phone to hear “Sweet Dreams” by Elwood. [AI Compose](#compose-with-codex) requires a local installation.
 
 ## Trailers
 
