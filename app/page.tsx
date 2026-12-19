@@ -219,6 +219,23 @@ function Grid({ s, edit }: { s: Studio; edit: () => void }) {
     </div>
   );
 }
+function ProjectLinks() {
+  return (
+    <div className="projectLinks">
+      <a
+        href="https://github.com/kenyasue/AstraTracker"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub <ArrowUpRight aria-hidden="true" />
+      </a>
+      <a href="https://yasue.org/" target="_blank" rel="noopener noreferrer">
+        yasue.org <ArrowUpRight aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
 export default function Page() {
   const [, refresh] = useReducer((x) => x + 1, 0);
   const [s, set] = useState<Studio>(),
@@ -876,10 +893,12 @@ export default function Page() {
             <button onClick={() => open("Keyboard Shortcuts")}>
               <kbd>Space</kbd> Play / Pause <kbd>Enter</kbd> Edit Cell
             </button>
-            <span>44.1 kHz · Stereo</span>
+            <span className="audioFormat">44.1 kHz · Stereo</span>
+            <ProjectLinks />
           </footer>
         </>
       )}
+      {(listen || !s) && <ProjectLinks />}
       {modal && (
         <div
           className="back"
